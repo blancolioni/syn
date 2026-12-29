@@ -194,9 +194,11 @@ package body Syn.Expression_Nodes is
       --  level needs no parentheses, but a right operand does.
 
    begin
-      if Own = Logical_Level then
+      if Own = Logical_Level or else Operator = "&" then
          --  A logical expression that does not fit breaks before the
-         --  operator, which is indented.
+         --  operator, which is indented. So does a concatenation, since
+         --  a string literal can't be broken: a long message is written
+         --  as literals joined by "&", which can go on separate lines.
          return Group
            (Left
             & Nest (Style.Continuation,

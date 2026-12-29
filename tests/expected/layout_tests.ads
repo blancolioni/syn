@@ -12,16 +12,22 @@ package Layout_Tests is
       Interrupt_Cap,
       Kernel_Cap);
 
-   Greeting : constant String := "Say ""hello""";
+   Greeting      : constant String := "Say ""hello""";
 
-   Mask     : constant := 2#1111_0000_1111_0000#;
+   Mask          : constant := 2#1111_0000_1111_0000#;
 
-   Offset   : constant Integer := -42;
+   Offset        : constant Integer := -42;
 
-   Counter  : Natural;
+   Counter       : Natural;
 
    --  Raw text is written as it is,
    --  on as many lines as it has.
+
+   Short_Message : constant String := "Short." & "Message";
+
+   Long_Message  : constant String :=
+     "Rose.Interfaces.Files.Transactional_Writable_File."
+       & "Transactional_Rewritable_Cap";
 
    type Empty is null record;
 
@@ -38,7 +44,7 @@ package Layout_Tests is
       return
         Rose.Interfaces.Writable_Directory.Client.Writable_Directory_Client;
 
-   Home     : Rose.Interfaces.Writable_Directory.Client
+   Home          : Rose.Interfaces.Writable_Directory.Client
      .Writable_Directory_Client;
 
    function New_Version
