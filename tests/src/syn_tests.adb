@@ -518,6 +518,26 @@ procedure Syn_Tests is
                F.New_Raw
                  ("--  Raw text is written as it is,"
                   & ASCII.LF & "--  on as many lines as it has."),
+               F.New_Object
+                 (Name          => "Short_Message",
+                  Object_Type   => Name ("String"),
+                  Initial_Value =>
+                    F.New_Binary
+                      (F.New_String_Literal ("Short."), "&",
+                       F.New_String_Literal ("Message")),
+                  Is_Constant   => True),
+               F.New_Object
+                 (Name          => "Long_Message",
+                  Object_Type   => Name ("String"),
+                  Initial_Value =>
+                    F.New_Binary
+                      (F.New_String_Literal
+                         ("Rose.Interfaces.Files"
+                          & ".Transactional_Writable_File."),
+                       "&",
+                       F.New_String_Literal
+                         ("Transactional_Rewritable_Cap")),
+                  Is_Constant   => True),
                F.New_Record_Type ("Empty"),
                F.New_Procedure ("Reset"),
                F.New_Function ("Count", Name ("Natural")),
